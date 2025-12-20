@@ -1,0 +1,22 @@
+NAME = smart_animals
+CPP = c++
+FLAGS = -Wall -Wextra -Werror -std=c++98
+
+SRC = main.cpp Animal.cpp Dog.cpp Cat.cpp Brain.cpp 
+OBJ = $(SRC:.cpp=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	$(CPP) $(FLAGS) $(OBJ) -o $(NAME)
+
+%.o: %.cpp Animal.hpp Dog.hpp Cat.hpp Brain.hpp
+	$(CPP) $(FLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJ)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
